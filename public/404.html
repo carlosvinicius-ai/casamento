@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecionando...</title>
+    <script>
+      // Fallback SPA para GitHub Pages (suporta subpaths como /casamento/rsvp e domínio próprio)
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        sessionStorage.setItem('spa_redirect', path + search + hash);
+
+        var segments = path.split('/').filter(Boolean);
+        // Se hospedado em usuario.github.io/<repo>/..., redireciona para /<repo>/
+        var isGithubPagesSubpath = window.location.hostname.endsWith('.github.io') && segments.length > 0;
+        var base = isGithubPagesSubpath ? '/' + segments[0] + '/' : '/';
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

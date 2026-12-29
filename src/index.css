@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Tokens e direção visual editorial serão definidos na Fase 2 (Design Editorial Único) */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+}
