@@ -1,12 +1,102 @@
 @import "tailwindcss";
 
-/* Tokens e direção visual editorial serão definidos na Fase 2 (Design Editorial Único) */
+@theme {
+  /* Superfícies & Neutros (80% galeria limpa) */
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-surface-elevated: #ebecef;
+  --color-border-hairline: #e4e4e9;
+  --color-ink: #0d0d0f;
+  --color-ink-muted: #4b4b54;
+  --color-ink-subtle: #767682;
+
+  /* Cores vivas do casamento (Fúcsia & Laranja) */
+  --color-fuchsia: #e60067;
+  --color-fuchsia-hover: #c20056;
+  --color-fuchsia-soft: #fff0f6;
+  --color-orange: #ff5500;
+  --color-orange-hover: #e04800;
+  --color-orange-soft: #fff3ec;
+  --color-sand: #dfd3c3;
+
+  /* Tríade Tipográfica (Editorial Legível × Minimalismo Moderno × Precisão) */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 
   body {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    @apply bg-canvas text-ink antialiased selection:bg-fuchsia selection:text-white;
+    overflow-x: hidden;
+  }
+}
+
+/* Utilitários Editoriais & Profundidade 3D */
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+.gradient-studio {
+  background: linear-gradient(135deg, #e60067 0%, #ff5500 100%);
+}
+
+.text-gradient-studio {
+  background: linear-gradient(135deg, #e60067 0%, #ff5500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Floor glow de estúdio sob os personagens 3D */
+.studio-floor-glow {
+  background: radial-gradient(
+    ellipse 58% 45% at 50% 50%,
+    rgba(255, 85, 0, 0.34) 0%,
+    rgba(230, 0, 103, 0.24) 45%,
+    rgba(245, 245, 247, 0) 78%
+  );
+  filter: blur(28px);
+}
+
+/* Bolinhas 3D táteis com brilho especular de estúdio */
+.orb-3d-fuchsia {
+  background: radial-gradient(circle at 32% 28%, #ff7ab8 0%, #e60067 48%, #8f003f 100%);
+  box-shadow:
+    inset -6px -8px 16px rgba(0, 0, 0, 0.22),
+    inset 4px 6px 12px rgba(255, 255, 255, 0.58),
+    0 18px 34px -10px rgba(230, 0, 103, 0.45);
+}
+
+.orb-3d-orange {
+  background: radial-gradient(circle at 32% 28%, #ffa670 0%, #ff5500 50%, #b83a00 100%);
+  box-shadow:
+    inset -6px -8px 16px rgba(0, 0, 0, 0.2),
+    inset 4px 6px 12px rgba(255, 255, 255, 0.58),
+    0 18px 34px -10px rgba(255, 85, 0, 0.45);
+}
+
+.orb-3d-pearl {
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f1f4 55%, #d6d6de 100%);
+  box-shadow:
+    inset -6px -8px 16px rgba(13, 13, 15, 0.1),
+    inset 4px 6px 12px rgba(255, 255, 255, 0.95),
+    0 20px 38px -12px rgba(13, 13, 15, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

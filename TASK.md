@@ -33,24 +33,25 @@
 - [x] Validar `npm test` e `npm run build` sem erros
 
 ### 1.5 Provisionamento na Nuvem (Ação do Usuário com `docs/SETUP_INFRA.md`)
-- [ ] Criar repositório no GitHub e subir a estrutura base
-- [ ] Criar projeto gratuito no Supabase
-- [ ] Executar as migrations `001`, `002` e `003` no SQL Editor do Supabase
-- [ ] Desabilitar signup público no Supabase Auth e criar usuário(s) dos noivos
-- [ ] Configurar `.env` local e Secrets no GitHub (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
+- [x] Criar repositório no GitHub e subir a estrutura base
+- [x] Criar projeto gratuito no Supabase
+- [x] Executar as migrations `001`, `002` e `003` no SQL Editor do Supabase
+- [x] Desabilitar signup público no Supabase Auth e criar usuário(s) dos noivos
+- [x] Configurar `.env` local e Secrets no GitHub (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
 
 ---
 
 ## Fase 2 — Design Editorial Único (Foco Exclusivo em UI/UX)
 
-- [ ] Definir paleta de cores editorial, escala tipográfica (serifa display + sans-serif refinada) e tokens CSS/Tailwind
-- [ ] Projetar layout autoral da **Home** (Hero fotográfico com `header_cover.jpg`, contagem regressiva, citação, Save the Date, Nossa História com `text_image.jpg`, resumo do evento)
-- [ ] Projetar seção de **Local & Dress Code** (mapa/links Google Maps e Waze + paleta visual interativa do dress code)
-- [ ] Projetar experiência fluida de **RSVP** (busca por nome/código, cartões por membro da família, restrições alimentares e música)
-- [ ] Projetar vitrine de **Presentes & Modal Pix** (filtros por categoria, barra de progresso de cotas, QR Code limpo, copia-e-cola e confirmação "Já fiz o Pix")
-- [ ] Projetar página de **Hospedagens** e **Mural de Recados**
-- [ ] Definir biblioteca e coreografia de animações suaves de scroll e transições (Framer Motion)
-- [ ] Garantir responsividade impecável em mobile (onde a maioria dos convidados acessa via WhatsApp)
+- [x] Criar [DESIGN.md](./DESIGN.md) com direção de arte (*Vogue Editorial × Minimalismo Moderno × 3D Tátil*), paleta (Branco, Cinza Claro, Fúcsia e Laranja) e padrões de componentes
+- [x] Configurar tokens visuais, fontes (`Bodoni Moda`, `Plus Jakarta Sans`, `JetBrains Mono`) e Framer Motion no projeto
+- [x] Projetar layout autoral da **Home** (Hero Vogue 3D com personagens 3D de Thaisa & Vinicius, contagem regressiva, citação, Nossa História com `text_image.jpg`, resumo do evento)
+- [x] Projetar seção de **Local & Dress Code** (links Google Maps e Waze + paleta visual viva do casamento)
+- [x] Projetar experiência fluida de **RSVP** (busca por nome/código, cartões por membro da família, restrições alimentares e música)
+- [x] Projetar vitrine de **Presentes & Modal Pix** (filtros por categoria, barra de progresso de cotas, QR Code limpo, copia-e-cola e confirmação "Já fiz o Pix")
+- [x] Projetar página de **Hospedagens** e **Mural de Recados**
+- [x] Definir biblioteca e coreografia de animações suaves de scroll e transições (Framer Motion)
+- [x] Garantir responsividade impecável em mobile (onde a maioria dos convidados acessa via WhatsApp)
 
 ---
 
