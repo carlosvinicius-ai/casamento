@@ -87,7 +87,7 @@ O efeito 3D deve ser **sofisticado, leve e fluido (60fps no celular)** — sem p
 1. **Composição em Camadas (Hero 3D Editorial)**:
    - **Camada 0 (Fundo)**: Canvas cinza claro/branco com gradiente radial suave de estúdio + *floor glow* difuso em **Fúcsia + Laranja** sob o eixo central.
    - **Camada 1 (Tipografia Monumental)**: `THAISA` e `VINICIUS` ocupando a largura da tela em `Bodoni Moda`, posicionados parcialmente atrás/ao lado do quadro central.
-   - **Camada 2 (Foco Central 3D)**: **Dois personagens 3D exclusivos de Thaisa & Vinicius** (estilo *soft-vinyl designer toy* de estúdio, em trajes editoriais modernos com toques de fúcsia e laranja), flutuando sobre o plano central com perspectiva 3D interativa no mouse (`perspective(1200px)`) e *floor glow* colorido realista sob os pés.
+   - **Camada 2 (Foco Central 3D)**: **Dois personagens 3D exclusivos de Thaisa & Vinicius em estilo Funko Pop colecionável** (cabeça oversized quadrada-arredondada, olhos pretos redondos brilhantes de vinil, trajes editoriais modernos com toques de fúcsia e laranja), flutuando sobre o plano central com perspectiva 3D interativa no mouse (`perspective(1200px)`) e *floor glow* colorido realista sob os pés.
    - **Camada 3 (Objetos Flutuantes Sutis)**: 1 a 2 elementos 3D minimalistas leves (ex: esfera/anel gloss em CSS/SVG 3D ou selo circular flutuante da data `23·03·26` com brilho especular e flutuação suave de 6s).
 2. **Cartões Táteis (Cards de Presentes & Hospedagem)**:
    - Superfície `#FFFFFF` sobre fundo `#F5F5F7`, borda `1px solid #E4E4E9`, raio `20px`.

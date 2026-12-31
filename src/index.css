@@ -37,6 +37,19 @@
     @apply bg-canvas text-ink antialiased selection:bg-fuchsia selection:text-white;
     overflow-x: hidden;
   }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* Utilitários Editoriais & Profundidade 3D */

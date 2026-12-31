@@ -3,6 +3,7 @@ import type {
   Guest,
   Invitation,
   InvitationLookupResult,
+  RsvpStatus,
   SubmitRsvpGuestInput,
 } from '../types/database';
 
@@ -89,4 +90,55 @@ export async function deleteInvitation(invitationId: string): Promise<void> {
   const supabase = getSupabaseClient();
   const { error } = await supabase.from('invitations').delete().eq('id', invitationId);
   if (error) throw error;
+}
+
+export async function updateGuestStatusAdmin(
+  guestId: string,
+  status: RsvpStatus,
+): Promise<Guest> {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('guests')
+    .update({
+      status,
+      responded_at: status === 'pending' ? null : new Date().toISOString(),
+    })
+    .eq('id', guestId)
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  return data as Guest;
+}
+
+export async function deleteGuestAdmin(guestId: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.from('guests').delete().eq('id', guestId);
+  if (error) throw error;
+}
+
+export interface BulkInvitationEntry {
+  label: string;
+  code: string;
+  guestNames: string[];
+}
+
+export async function bulkCreateInvitations(entries: BulkInvitationEntry[]): Promise<number> {
+  let createdCount = 0;
+  for (const entry of entries) {
+    const inv = await createInvitation({
+      code: entry.code,
+      label: entry.label,
+    });
+    for (const fullName of entry.guestNames) {
+      if (fullName.trim().length >= 2) {
+        await addGuestToInvitation({
+          invitation_id: inv.id,
+          full_name: fullName.trim(),
+        });
+      }
+    }
+    createdCount += 1;
+  }
+  return createdCount;
 }

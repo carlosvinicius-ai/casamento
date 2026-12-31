@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Hotel, MapPin, Phone, Tag } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Hotel, MapPin, MessageCircle, Phone, Tag } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { BrandLogo } from '../components/BrandLogo';
@@ -48,6 +48,7 @@ const DEMO_ACCOMMODATIONS: Accommodation[] = [
 export function AccommodationsPage() {
   const [items, setItems] = useState<Accommodation[]>(DEMO_ACCOMMODATIONS);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedPhoneId, setCopiedPhoneId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -62,6 +63,18 @@ export function AccommodationsPage() {
     await navigator.clipboard.writeText(code);
     setCopiedId(id);
     window.setTimeout(() => setCopiedId(null), 2200);
+  }
+
+  async function copyPhone(id: string, phone: string) {
+    await navigator.clipboard.writeText(phone);
+    setCopiedPhoneId(id);
+    window.setTimeout(() => setCopiedPhoneId(null), 2200);
+  }
+
+  function buildWhatsAppUrl(phone: string) {
+    const digits = phone.replace(/\D/g, '');
+    const withCountry = digits.startsWith('55') ? digits : `55${digits}`;
+    return `https://wa.me/${withCountry}`;
   }
 
   return (
@@ -172,10 +185,35 @@ export function AccommodationsPage() {
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     {hotel.phone && (
-                      <span className="inline-flex items-center gap-1.5 font-tech text-xs text-ink-muted">
-                        <Phone className="h-3.5 w-3.5" />
-                        {hotel.phone}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={buildWhatsAppUrl(hotel.phone)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 py-2 font-tech text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => copyPhone(hotel.id, hotel.phone!)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface px-3 py-2 font-tech text-xs text-ink-muted transition-colors hover:border-ink hover:text-ink"
+                          title="Copiar telefone"
+                        >
+                          {copiedPhoneId === hotel.id ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-600" />
+                              Copiado!
+                            </>
+                          ) : (
+                            <>
+                              <Phone className="h-3.5 w-3.5" />
+                              {hotel.phone}
+                            </>
+                          )}
+                        </button>
+                      </div>
                     )}
 
                     {hotel.booking_url && (

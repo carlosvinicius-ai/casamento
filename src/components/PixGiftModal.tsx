@@ -5,6 +5,7 @@ import { Check, CheckCircle2, Copy, QrCode, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { formatCurrencyBRL, generateGiftTxid, generatePixPayload } from '../lib/pix';
 import { claimGift } from '../services/giftsService';
+import { sendGuestMessage } from '../services/messagesService';
 import type { PublicGift, WeddingSettings } from '../types/database';
 
 interface PixGiftModalProps {
@@ -76,10 +77,8 @@ export function PixGiftModal({
 
   async function handleConfirmPix(e: React.FormEvent) {
     e.preventDefault();
-    if (buyerName.trim().length < 2) {
-      setError('Por favor, informe seu nome.');
-      return;
-    }
+    const finalName = buyerName.trim().length >= 2 ? buyerName.trim() : 'Convidado Anônimo';
+    const trimmedMessage = message.trim();
 
     setError(null);
     setSubmitting(true);
@@ -88,13 +87,26 @@ export function PixGiftModal({
       if (!isDemo) {
         await claimGift({
           giftId: gift.id,
-          buyerName,
+          buyerName: finalName,
           buyerEmail,
-          message,
+          message: trimmedMessage || undefined,
           amountCents,
           quotasCount,
           txid,
         });
+
+        // Se o convidado deixou um recado no Pix, também envia para moderação do Mural de Recados
+        if (trimmedMessage.length >= 3) {
+          try {
+            await sendGuestMessage({
+              authorName: finalName,
+              authorEmail: buyerEmail || undefined,
+              message: trimmedMessage,
+            });
+          } catch {
+            // Não bloqueia a confirmação do presente se o recado opcional falhar
+          }
+        }
       }
       setStep('done');
       onClaimed();
@@ -248,20 +260,20 @@ export function PixGiftModal({
           {step === 'confirm' && (
             <form onSubmit={handleConfirmPix} className="mt-6 space-y-4">
               <p className="text-sm leading-relaxed text-ink-muted">
-                Conte quem nos presenteou para registrarmos seu carinho e reservarmos este item na
-                lista!
+                Todos os campos abaixo são <strong className="text-ink">opcionais</strong>! Se
+                quiser, deixe seu nome e um recado carinhoso — ou apenas clique em confirmar para
+                registrar o presente.
               </p>
 
               <label className="block space-y-1.5">
                 <span className="font-tech text-[11px] uppercase tracking-[0.14em] text-ink-subtle">
-                  Seu nome *
+                  Seu nome (opcional)
                 </span>
                 <input
                   type="text"
-                  required
                   value={buyerName}
                   onChange={(e) => setBuyerName(e.target.value)}
-                  placeholder="Ex: Maria e João"
+                  placeholder="Deixe em branco se preferir anônimo"
                   className="w-full rounded-2xl border border-border-hairline bg-surface/60 px-4 py-3 text-sm text-ink focus:border-fuchsia focus:bg-white focus:outline-none"
                 />
               </label>
