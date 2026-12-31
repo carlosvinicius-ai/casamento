@@ -11,6 +11,9 @@ dist-ssr/
 .env.local
 .env.*.local
 
+# Local backups (não subir para o GitHub)
+_backup/
+
 # Editor & OS
 .DS_Store
 Thumbs.db

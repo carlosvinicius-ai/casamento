@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Calendar,
   Gift,
+  Heart,
   Hotel,
   MapPin,
   MessageSquareHeart,
@@ -17,6 +18,11 @@ import { Footer } from '../components/Footer';
 import { Tilt3D } from '../components/Tilt3D';
 import { BrandLogo } from '../components/BrandLogo';
 import { useWeddingSettings } from '../hooks/useWeddingSettings';
+import { formatCurrencyBRL } from '../lib/pix';
+import { isSupabaseConfigured } from '../lib/supabase';
+import { listPublicGifts } from '../services/giftsService';
+import { listApprovedMessages } from '../services/messagesService';
+import type { GuestMessage, PublicGift } from '../types/database';
 
 interface CountdownParts {
   days: string;
@@ -168,6 +174,39 @@ const COUPLE_AND_GROOMSMEN_PALETTE = [
 
 export function HomePage() {
   const { settings } = useWeddingSettings();
+  const [liveGifts, setLiveGifts] = useState<PublicGift[]>([]);
+  const [approvedMessages, setApprovedMessages] = useState<GuestMessage[]>([]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    listPublicGifts()
+      .then((data) => setLiveGifts(data.slice(0, 3)))
+      .catch(() => {});
+    listApprovedMessages()
+      .then((data) => setApprovedMessages(data.slice(0, 6)))
+      .catch(() => {});
+  }, []);
+
+  const displayedGifts = useMemo(() => {
+    if (liveGifts.length === 0) return PREVIEW_GIFTS;
+    return liveGifts.map((g) => ({
+      title: g.title,
+      description: g.description || 'Escolha este presente e gere o QR Code Pix instantâneo.',
+      category: g.category,
+      price: g.price_cents ? formatCurrencyBRL(g.price_cents) : 'Valor Livre',
+      badge:
+        !g.is_available
+          ? 'Presenteado'
+          : g.gift_type === 'quota'
+            ? `${g.remaining_quotas} cotas`
+            : g.gift_type === 'custom_amount'
+              ? 'Valor Livre'
+              : 'Disponível',
+      image:
+        g.image_url ||
+        'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80',
+    }));
+  }, [liveGifts]);
 
   // Garante 20/08/2027 caso o seed antigo de 2026 ainda esteja no banco
   const effectiveEventDate = useMemo(() => {
@@ -280,14 +319,9 @@ export function HomePage() {
                 <div className="relative overflow-hidden rounded-[2rem] bg-[#E7E8EB]">
                   <img
                     src={`${baseUrl}images/couple-3d.jpg`}
-                    alt="Personagens 3D de Thaisa e Vinicius em trajes modernos de casamento com buquê fúcsia e laranja"
+                    alt="Personagens 3D estilo Funko Pop de Thaisa e Vinicius"
                     className="aspect-[3/4] w-full object-cover [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_72%,transparent_100%)]"
                   />
-
-                  {/* Brasão vetorial oficial como selo flutuante 3D */}
-                  <div className="absolute right-3 top-3 flex h-16 w-16 items-center justify-center rounded-full border border-white/95 bg-white/92 p-1.5 shadow-[0_12px_28px_-8px_rgba(230,0,103,0.3)] backdrop-blur-md">
-                    <BrandLogo variant="crest" tone="editorial" className="h-full w-full" />
-                  </div>
                 </div>
               </Tilt3D>
             </motion.div>
@@ -391,8 +425,8 @@ export function HomePage() {
                 <div className="overflow-hidden rounded-[2rem] border border-border-hairline bg-surface p-3 shadow-[0_24px_60px_-24px_rgba(13,13,15,0.16)]">
                   <img
                     src={`${baseUrl}images/text_image.jpg`}
-                    alt="Thaisa e Vinicius"
-                    className="aspect-[3/4] w-full rounded-[1.5rem] object-cover object-top"
+                    alt="Thaisa e Vinicius nas escadarias do Museu do Ipiranga"
+                    className="aspect-[2/3] w-full rounded-[1.5rem] object-cover object-bottom"
                   />
                 </div>
               </Tilt3D>
@@ -570,7 +604,7 @@ export function HomePage() {
         </div>
 
         <div className="grid gap-7 md:grid-cols-3">
-          {PREVIEW_GIFTS.map((gift, index) => (
+          {displayedGifts.map((gift, index) => (
             <motion.div
               key={gift.title}
               initial={{ opacity: 0, y: 20 }}
@@ -623,8 +657,93 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-          04 / ATALHOS EDITORIAIS: HOSPEDAGEM & MURAL DE RECADOS
+          04 / BALÕES DE RECADOS ESTILO INSTAGRAM + ATALHOS FINAIS
          ===================================================================== */}
+      {approvedMessages.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-border-hairline pb-5">
+            <div className="space-y-2">
+              <span className="font-tech text-xs font-medium uppercase tracking-[0.2em] text-fuchsia">
+                Carinho dos Convidados
+              </span>
+              <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Mensagens que aquecem o coração
+              </h2>
+            </div>
+            <Link
+              to="/recados"
+              className="font-tech text-xs font-semibold uppercase tracking-[0.16em] text-orange hover:text-fuchsia"
+            >
+              Ver todos os recados →
+            </Link>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {approvedMessages.map((msg, idx) => {
+              const initials = msg.author_name
+                .split(' ')
+                .slice(0, 2)
+                .map((w) => w[0]?.toUpperCase() ?? '')
+                .join('');
+              const isAccent = idx % 2 === 1;
+
+              return (
+                <motion.div
+                  key={msg.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  className="flex items-end gap-3"
+                >
+                  {/* Avatar estilo Instagram */}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-[2px] gradient-studio shadow-sm">
+                    <div className="flex h-full w-full items-center justify-center rounded-full bg-white font-tech text-[11px] font-bold text-ink">
+                      {initials || '♥'}
+                    </div>
+                  </div>
+
+                  {/* Balão de mensagem DM / Notes */}
+                  <div
+                    className={`relative flex-1 rounded-[1.5rem] rounded-bl-sm px-5 py-4 shadow-sm ${
+                      isAccent
+                        ? 'bg-gradient-to-br from-fuchsia to-orange text-white'
+                        : 'border border-border-hairline bg-surface text-ink'
+                    }`}
+                  >
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        isAccent ? 'font-medium text-white' : 'text-ink'
+                      }`}
+                    >
+                      {msg.message}
+                    </p>
+                    <div className="mt-2.5 flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[11px] font-bold ${
+                          isAccent ? 'text-white/90' : 'text-ink-muted'
+                        }`}
+                      >
+                        {msg.author_name}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          isAccent
+                            ? 'bg-white/20 text-white'
+                            : 'bg-white text-fuchsia shadow-xs'
+                        }`}
+                      >
+                        <Heart className="h-2.5 w-2.5 fill-current" />
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
         <div className="grid gap-6 md:grid-cols-2">
           <Link

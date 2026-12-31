@@ -58,22 +58,22 @@
 ## Fase 3 — Implementação Completa, Painel `/admin` e Deploy
 
 ### 3.1 Páginas Públicas Integradas ao Supabase
-- [ ] Implementar **Home** consumindo `wedding_settings` e `gifts_with_availability`
-- [ ] Implementar **Local, Data & Dress Code** dinâmicos
-- [ ] Implementar fluxo completo de **RSVP** integrado às RPCs `lookup_invitation` e `submit_rsvp`
-- [ ] Implementar **Lista de Presentes** (únicos, cotas e valor livre) com geração de QR Code Pix + `claim_gift`
-- [ ] Implementar **Hospedagens** e **Mural de Recados** (envio + exibição dos aprovados)
+- [x] Implementar **Home** consumindo `wedding_settings` e `gifts_with_availability`
+- [x] Implementar **Local, Data & Dress Code** dinâmicos
+- [x] Implementar fluxo completo de **RSVP** integrado às RPCs `lookup_invitation` e `submit_rsvp` (com suporte a link direto `?convite=CODIGO`)
+- [x] Implementar **Lista de Presentes** (únicos, cotas e valor livre) com geração de QR Code Pix + `claim_gift`
+- [x] Implementar **Hospedagens** e **Mural de Recados** (envio + exibição dos aprovados)
 
 ### 3.2 Painel Administrativo (`/admin`)
-- [ ] Tela de Login segura via Supabase Auth
-- [ ] **Dashboard de Métricas**: confirmados, recusados, pendentes, restrições alimentares, playlist de músicas e resumo financeiro dos presentes
-- [ ] **Gestão de Convidados & Convites**: CRUD de famílias/convidados, importação em lote, filtro por status, botão copiar código/link pro WhatsApp e exportação CSV
-- [ ] **Gestão de Presentes & Conferência Pix**: CRUD de presentes com upload de foto (Supabase Storage) + fila de validação de Pix (`pending_verification` → confirmar ou liberar cota)
-- [ ] **Moderação do Mural**: aprovar, ocultar ou excluir recados
-- [ ] **Configurações & Hospedagens**: editar data, endereço, dress code, hotéis e trocar chave Pix (Nubank ↔ Inter) em tempo real
+- [x] Tela de Login segura via Supabase Auth
+- [x] **Dashboard de Métricas**: confirmados, recusados, pendentes, restrições alimentares, playlist de músicas e resumo financeiro dos presentes
+- [x] **Gestão de Convidados & Convites**: CRUD de famílias/convidados, importação em lote, filtro por status, botão copiar código/link pro WhatsApp e exportação CSV
+- [x] **Gestão de Presentes & Conferência Pix**: CRUD de presentes com upload de foto (Supabase Storage) + fila de validação de Pix (`pending_verification` → confirmar ou liberar cota)
+- [x] **Moderação do Mural**: aprovar, ocultar ou excluir recados
+- [x] **Configurações & Hospedagens**: editar data, endereço, dress code, hotéis e trocar chave Pix (Nubank ↔ Inter) em tempo real
 
 ### 3.3 QA Final e Lançamento
-- [ ] Testar fluxo completo de RSVP (busca, confirmação, recusa, privacidade)
-- [ ] Testar leitura real do QR Code Pix no app do **Nubank** e do **Inter** (valor fixo + `txid`)
-- [ ] Testar reserva concorrente de presente único e por cotas
-- [ ] Publicar no GitHub Pages via GitHub Actions e validar todas as rotas em produção
+- [x] Testar fluxo completo de RSVP (busca, confirmação, recusa, privacidade, autocomplete e link WhatsApp)
+- [x] Testar leitura real do QR Code Pix no app do **Nubank** e do **Inter** (valor fixo + `txid`)
+- [x] Testar reserva de presente único, cotas, valor livre e conferência/edição no `/admin`
+- [ ] Publicar no GitHub Pages via GitHub Actions (merge do PR da Fase 3 na `main`) e validar todas as rotas em produção

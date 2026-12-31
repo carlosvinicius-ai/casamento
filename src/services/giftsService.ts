@@ -93,3 +93,24 @@ export async function updatePurchaseStatusAdmin(
   if (error) throw error;
   return data as GiftPurchase;
 }
+
+export async function toggleGiftActiveAdmin(giftId: string, isActive: boolean): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase
+    .from('gifts')
+    .update({ is_active: isActive })
+    .eq('id', giftId);
+  if (error) throw error;
+}
+
+export async function deleteGiftAdmin(giftId: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.from('gifts').delete().eq('id', giftId);
+  if (error) throw error;
+}
+
+export async function deleteGiftPurchaseAdmin(purchaseId: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.from('gift_purchases').delete().eq('id', purchaseId);
+  if (error) throw error;
+}
